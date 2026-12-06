@@ -1,0 +1,62 @@
+{
+  "updated_at": "2026-12-06 18:28",
+  "church": {
+    "name": "基督教宣道會 樹林教會",
+    "sunday_time": "上午 10:00–12:00",
+    "address": "新北市樹林區樹德里長壽街21巷15號",
+    "parking": "樹林長壽公園地下停車場",
+    "maps_url": "https://share.google/H1XU21D9p6CbbDyv9",
+    "fb_url": "https://www.facebook.com/CMA.Shulin/"
+  },
+  "poll_api_url": "",
+  "polls": [
+    {
+      "id": "2026-W50-WED",
+      "week_label": "2026 第 50 週 · 週三輕聊",
+      "question": "連續加班好幾天，今晚回家你最想怎麼放空？",
+      "option_a": {
+        "title": "追劇吃邪惡宵夜",
+        "desc": "配著喜歡的影集，大吃炸雞跟珍奶最紓壓",
+        "blessing_ref": "箴言 17:22（和合本）",
+        "blessing_verse": "喜樂的心乃是良藥；憂傷的靈使骨枯乾。",
+        "blessing_note": "辛苦了好幾天，偶爾好好犒賞自己完全應該！願今晚的笑聲與美食，把壓力通通洗掉。"
+      },
+      "option_b": {
+        "title": "泡個熱水澡秒睡",
+        "desc": "甚麼都不想滑手機，只想早早躺平補眠",
+        "blessing_ref": "馬太福音 11:28（和合本）",
+        "blessing_verse": "凡勞苦擔重擔的人可以到我這裡來，我就使你們得安息。",
+        "blessing_note": "這陣子真的撐得很辛苦吧？今晚把煩惱先交託給神，安心關燈、好好睡上一場深沉的覺。"
+      },
+      "fb_votes_a": 0,
+      "fb_votes_b": 0,
+      "web_votes_a": 0,
+      "web_votes_b": 0,
+      "tally_posted": "待發佈"
+    },
+    {
+      "id": "2026-12-06-WED-LIVE",
+      "week_label": "2026 第 50 週 · 互動實測",
+      "question": "忙碌了一整個早上，下午好不容易喘口氣，你習慣來杯什麼？",
+      "option_a": {
+        "title": "香濃咖啡",
+        "desc": "提神醒腦迎接下半場的挑戰",
+        "blessing_ref": "以賽亞書 40:31（和合本）",
+        "blessing_verse": "但那等候耶和華的必從新得力。他們必如鷹展翅上騰；他們奔跑卻不困倦，行走卻不疲乏。",
+        "blessing_note": "忙碌打拼的你辛苦了！喝完這杯咖啡，願神也為你的心補充真正不枯竭的力量。"
+      },
+      "option_b": {
+        "title": "溫暖茶飲",
+        "desc": "沉澱心靈享受片刻的寧靜",
+        "blessing_ref": "詩篇 23:1-2（和合本）",
+        "blessing_verse": "耶和華是我的牧者，我必不致缺乏。他使我躺臥在青草地上，領我在可安歇的水邊。",
+        "blessing_note": "懂得為自己泡杯熱茶慢下來，是一種溫柔的智慧。願神此刻將最深沉的平安注入你心。"
+      },
+      "fb_votes_a": 0,
+      "fb_votes_b": 0,
+      "web_votes_a": 0,
+      "web_votes_b": 0,
+      "tally_posted": "待開票"
+    }
+  ]
+}

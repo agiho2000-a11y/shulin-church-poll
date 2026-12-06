@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06 18:28",
+  "updated_at": "2026-12-06 18:41",
   "church": {
     "name": "基督教宣道會 樹林教會",
     "sunday_time": "上午 10:00–12:00",
@@ -8,7 +8,7 @@
     "maps_url": "https://share.google/H1XU21D9p6CbbDyv9",
     "fb_url": "https://www.facebook.com/CMA.Shulin/"
   },
-  "poll_api_url": "",
+  "poll_api_url": "https://script.google.com/macros/s/AKfycbzIgbI09w6vIbn2O6nhfV_a2X8nCHlLZmrytRkev4dUYFqrbGyTSyev7WT55iZ1mq4HrQ/exec",
   "polls": [
     {
       "id": "2026-W50-WED",

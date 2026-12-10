@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10 19:33",
+  "updated_at": "2026-12-10 21:23",
   "church": {
     "name": "基督教宣道會 樹林教會",
     "sunday_time": "上午 10:00–12:00",
@@ -10,6 +10,30 @@
   },
   "poll_api_url": "https://script.google.com/macros/s/AKfycbzIgbI09w6vIbn2O6nhfV_a2X8nCHlLZmrytRkev4dUYFqrbGyTSyev7WT55iZ1mq4HrQ/exec",
   "polls": [
+    {
+      "id": "2026-W51-WED",
+      "week_label": "2026 第 51 週 · 週三輕聊",
+      "question": "下班回家雨一直下，你是哪一種雨天舒壓派？",
+      "option_a": {
+        "title": "熱茶追劇派",
+        "desc": "泡杯暖茶配影集，窩在沙發慢慢放空",
+        "blessing_ref": "詩篇 16:11（和合本）",
+        "blessing_verse": "你必將生命的道路指示我。在你面前有滿足的喜樂；在你右手中有永遠的福樂。",
+        "blessing_note": "生活偶爾需要按個暫停鍵，好好享受這杯熱茶的溫度，讓心靈在溫暖中重新得力。"
+      },
+      "option_b": {
+        "title": "倒頭大睡派",
+        "desc": "聽著雨聲秒入眠，徹底把疲憊都關機",
+        "blessing_ref": "詩篇 55:22（和合本）",
+        "blessing_verse": "你要把你的重擔卸給耶和華，他必撫養你；他永不叫義人動搖。",
+        "blessing_note": "好好睡一覺是最好的充電，把擔憂都卸下，今晚做個好夢，明天又是嶄新的一天。"
+      },
+      "fb_votes_a": 0,
+      "fb_votes_b": 0,
+      "web_votes_a": 0,
+      "web_votes_b": 0,
+      "tally_posted": "待發佈"
+    },
     {
       "id": "2026-W50-WED",
       "week_label": "2026 第 50 週 · 週三輕聊",

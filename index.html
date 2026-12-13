@@ -6,6 +6,11 @@
   <title>基督教宣道會 樹林教會｜週三輕聊互動投票＆今日祝福小卡</title>
   <meta property="og:title" content="基督教宣道會 樹林教會｜週三輕聊互動投票＆領取今日祝福小卡" />
   <meta property="og:description" content="免登入 3 秒選出你的那一派，立即看即時投票戰況，並領取一張為你量身準備的聖經祝福小卡！" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://agiho2000-a11y.github.io/shulin-church-poll/" />
+  <meta property="og:image" content="https://agiho2000-a11y.github.io/shulin-church-poll/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <style>
     :root {
       --bg: #faf6f1;
@@ -110,21 +115,43 @@
     .blessing .note { font-size: 13px; opacity: 0.9; margin: 14px 0 0; line-height: 1.65; }
     .blessing-foot {
       margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.22);
-      display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px;
     }
+    .blessing-actions { display: flex; flex-wrap: wrap; gap: 8px; }
     .dl-btn {
-      border: 0; border-radius: 10px; padding: 8px 14px; font-size: 13px; font-weight: 700;
+      border: 0; border-radius: 10px; padding: 8px 13px; font-size: 13px; font-weight: 700;
       background: rgba(255,255,255,0.22); color: #fff; cursor: pointer;
     }
     .dl-btn:hover { background: rgba(255,255,255,0.34); }
-    .cta-row { display: flex; gap: 8px; margin-top: 12px; }
+    .line-btn {
+      border: 0; border-radius: 10px; padding: 8px 13px; font-size: 13px; font-weight: 700;
+      background: #06c755; color: #fff; cursor: pointer; box-shadow: 0 4px 12px rgba(6, 199, 85, 0.28);
+    }
+    .line-btn:hover { background: #05b34c; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
     .btn-primary {
-      flex: 1; text-align: center; text-decoration: none; border-radius: 12px;
+      flex: 1; min-width: 140px; text-align: center; text-decoration: none; border-radius: 12px;
       padding: 11px 12px; font-size: 13px; font-weight: 700; background: var(--navy); color: #fff;
     }
+    .btn-line {
+      flex: 1; min-width: 140px; text-align: center; border: 0; border-radius: 12px;
+      padding: 11px 12px; font-size: 13px; font-weight: 700; background: #06c755; color: #fff; cursor: pointer;
+    }
+    .btn-line:hover { background: #05b34c; }
     .btn-ghost {
       border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 12px;
       padding: 11px 12px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .line-oa-card {
+      background: linear-gradient(135deg, #f3fbf6 0%, #ffffff 100%);
+      border: 1.5px solid rgba(6, 199, 85, 0.35);
+      border-radius: 22px; padding: 16px 18px; margin-top: 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .line-oa-btn {
+      flex-shrink: 0; text-decoration: none; border-radius: 999px;
+      padding: 9px 15px; font-size: 13px; font-weight: 700;
+      background: #06c755; color: #fff; white-space: nowrap;
     }
     .hidden { display: none; }
     .fade-up { animation: fadeUp .4s ease both; }
@@ -204,7 +231,10 @@
         <p class="note" id="blessing-note"></p>
         <div class="blessing-foot">
           <span id="church-name-card">基督教宣道會 樹林教會</span>
-          <button class="dl-btn" onclick="downloadCardPng()">📥 存成祝福小卡</button>
+          <div class="blessing-actions">
+            <button class="dl-btn" onclick="downloadCardPng()">📥 存成小卡</button>
+            <button class="line-btn" onclick="shareBlessingToLine()">💚 傳送給 LINE 好友</button>
+          </div>
         </div>
       </div>
 
@@ -217,8 +247,17 @@
         </div>
         <div class="cta-row">
           <a id="maps-link" class="btn-primary" href="https://share.google/H1XU21D9p6CbbDyv9" target="_blank" rel="noopener">📍 Google 地圖導航</a>
-          <button class="btn-ghost" onclick="toggleOtherPreview()">🔄 看另一派祝福</button>
+          <button class="btn-line" onclick="sharePollToLine()">💚 揪小組一起投票</button>
+          <button class="btn-ghost" onclick="toggleOtherPreview()">🔄 看另一派</button>
         </div>
+      </div>
+
+      <div id="line-oa-card" class="line-oa-card hidden">
+        <div style="font-size:13px;">
+          <div style="font-weight:700;color:#124d29;margin-bottom:2px;">💬 宣道會樹林堂 LINE 官方帳號</div>
+          <div style="color:var(--muted);font-size:12px;">領取每週講道筆記、每日經文祝福或傳送代禱事項</div>
+        </div>
+        <a id="line-oa-link" class="line-oa-btn" href="#" target="_blank" rel="noopener">➕ 加入好友</a>
       </div>
     </div>
   </div>
@@ -242,6 +281,10 @@
       document.getElementById('info-addr').textContent = church.address || '';
       document.getElementById('info-park').textContent = church.parking || '';
       if (church.maps_url) document.getElementById('maps-link').href = church.maps_url;
+      if (church.line_oa_url) {
+        document.getElementById('line-oa-link').href = church.line_oa_url;
+        document.getElementById('line-oa-card').classList.remove('hidden');
+      }
 
       const polls = appData.polls || [];
       if (!polls.length) return;
@@ -358,7 +401,7 @@
       renderBlessing(previewChoice);
     }
 
-    function downloadCardPng() {
+    function buildBlessingCanvas() {
       const choice = previewChoice || 'A';
       const opt = choice === 'A' ? activePoll.option_a : activePoll.option_b;
       const churchName = (appData.church && appData.church.name) || '基督教宣道會 樹林教會';
@@ -420,11 +463,59 @@
       ctx.fillStyle = 'rgba(255,255,255,0.82)';
       ctx.font = '30px "Noto Sans TC", "Microsoft JhengHei", sans-serif';
       ctx.fillText(churchName, 92, 1268);
+      return { canvas, opt };
+    }
 
+    function downloadCardPng() {
+      const { canvas } = buildBlessingCanvas();
       const a = document.createElement('a');
       a.download = `樹林教會_祝福小卡_${activePoll.id}.png`;
       a.href = canvas.toDataURL('image/png');
       a.click();
+    }
+
+    function openLineSharePlugin(shareUrl, shareText) {
+      const target = `https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(shareText)}`;
+      window.open(target, '_blank', 'noopener');
+    }
+
+    function getCurrentPollShareUrl() {
+      const base = location.origin + location.pathname;
+      return activePoll ? `${base}?id=${encodeURIComponent(activePoll.id)}` : location.href;
+    }
+
+    async function shareBlessingToLine() {
+      if (!activePoll) return;
+      const { canvas, opt } = buildBlessingCanvas();
+      const shareUrl = getCurrentPollShareUrl();
+      const shareText = `我在宣道會樹林堂抽到今日祝福小卡【${opt.blessing_ref}】：「${opt.blessing_verse}」✨ 你也來抽一張 👉`;
+
+      if (navigator.share && navigator.canShare) {
+        try {
+          const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+          if (blob) {
+            const file = new File([blob], `shulin_blessing_${activePoll.id}.png`, { type: 'image/png' });
+            if (navigator.canShare({ files: [file] })) {
+              await navigator.share({
+                title: `宣道會樹林堂｜${opt.blessing_ref}`,
+                text: `${shareText} ${shareUrl}`,
+                files: [file],
+              });
+              return;
+            }
+          }
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+      openLineSharePlugin(shareUrl, shareText);
+    }
+
+    function sharePollToLine() {
+      if (!activePoll) return;
+      const shareUrl = getCurrentPollShareUrl();
+      const shareText = `【週三輕聊投票】${activePoll.question}（A：${activePoll.option_a.title} ／ B：${activePoll.option_b.title}）快來選一派並領取今日祝福小卡 ✨`;
+      openLineSharePlugin(shareUrl, shareText);
     }
 
     init();

@@ -1,12 +1,13 @@
 {
-  "updated_at": "2026-12-10 21:23",
+  "updated_at": "2026-12-13 09:40",
   "church": {
     "name": "基督教宣道會 樹林教會",
     "sunday_time": "上午 10:00–12:00",
     "address": "新北市樹林區樹德里長壽街21巷15號",
     "parking": "樹林長壽公園地下停車場",
     "maps_url": "https://share.google/H1XU21D9p6CbbDyv9",
-    "fb_url": "https://www.facebook.com/CMA.Shulin/"
+    "fb_url": "https://www.facebook.com/CMA.Shulin/",
+    "line_oa_url": "https://line.me/R/ti/p/@919rfzhq"
   },
   "poll_api_url": "https://script.google.com/macros/s/AKfycbzIgbI09w6vIbn2O6nhfV_a2X8nCHlLZmrytRkev4dUYFqrbGyTSyev7WT55iZ1mq4HrQ/exec",
   "polls": [

@@ -153,7 +153,20 @@
       padding: 9px 15px; font-size: 13px; font-weight: 700;
       background: #06c755; color: #fff; white-space: nowrap;
     }
-    .hidden { display: none; }
+    .sermon-banner {
+      background: linear-gradient(135deg, #fffdf9 0%, #f8efe6 100%);
+      border: 1.5px solid rgba(142, 36, 48, 0.25);
+      border-radius: 18px; padding: 13px 15px; margin-bottom: 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      box-shadow: 0 4px 14px rgba(142, 36, 48, 0.08);
+    }
+    .sermon-banner-btn {
+      flex-shrink: 0; text-decoration: none; border-radius: 999px;
+      padding: 8px 14px; font-size: 12px; font-weight: 700;
+      background: var(--navy); color: #fff; white-space: nowrap;
+      box-shadow: 0 3px 10px rgba(142, 36, 48, 0.22);
+    }
+    .hidden { display: none !important; }
     .fade-up { animation: fadeUp .4s ease both; }
     @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
     select.poll-select {
@@ -170,6 +183,15 @@
         <span id="church-name-top">基督教宣道會 樹林教會</span>
       </div>
       <select id="poll-select" class="poll-select hidden" aria-label="切換週次"></select>
+    </div>
+
+    <div id="sermon-banner" class="sermon-banner hidden">
+      <div style="min-width:0;">
+        <div style="font-size:11px;font-weight:700;color:var(--navy);">🎬 主日 45 分鐘純講道＋全片字幕版</div>
+        <div id="sermon-banner-title" style="font-size:14px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">本週主日講道</div>
+        <div id="sermon-banner-meta" style="font-size:11px;color:var(--muted);">點擊直達 Facebook 完整收看</div>
+      </div>
+      <a id="sermon-banner-link" class="sermon-banner-btn" href="#" target="_blank" rel="noopener">📘 看完整講道 →</a>
     </div>
 
     <div class="hero">
@@ -284,6 +306,13 @@
       if (church.line_oa_url) {
         document.getElementById('line-oa-link').href = church.line_oa_url;
         document.getElementById('line-oa-card').classList.remove('hidden');
+      }
+      const sermon = appData.latest_sermon || {};
+      if (sermon.fb_url) {
+        document.getElementById('sermon-banner-title').textContent = `《${sermon.title || '本週主日講道'}》`;
+        document.getElementById('sermon-banner-meta').textContent = `${sermon.date || ''} · ${sermon.speaker || '樹林堂'}`.replace(/^\s*·\s*/, '');
+        document.getElementById('sermon-banner-link').href = sermon.fb_url;
+        document.getElementById('sermon-banner').classList.remove('hidden');
       }
 
       const polls = appData.polls || [];

@@ -258,6 +258,10 @@
             <button class="line-btn" onclick="shareBlessingToLine()">💚 傳送給 LINE 好友</button>
           </div>
         </div>
+        <div id="card-preview-box" class="hidden" style="margin-top:14px;background:rgba(255,255,255,0.14);border-radius:14px;padding:12px;text-align:center;">
+          <div style="font-size:12px;color:#FAF6F1;margin-bottom:8px;">📱 LINE 內建瀏覽器請直接 <strong>長按下方圖片 → 儲存影像</strong> 到手機相簿</div>
+          <img id="card-preview-img" alt="今日祝福小卡圖檔" style="width:100%;max-width:280px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,0.28);" />
+        </div>
       </div>
 
       <div class="card section" style="font-size:13px;">
@@ -497,10 +501,20 @@
 
     function downloadCardPng() {
       const { canvas } = buildBlessingCanvas();
-      const a = document.createElement('a');
-      a.download = `樹林教會_祝福小卡_${activePoll.id}.png`;
-      a.href = canvas.toDataURL('image/png');
-      a.click();
+      const dataUrl = canvas.toDataURL('image/png');
+      const img = document.getElementById('card-preview-img');
+      const box = document.getElementById('card-preview-box');
+      if (img && box) {
+        img.src = dataUrl;
+        box.classList.remove('hidden');
+      }
+      const isLineWebView = /Line\//i.test(navigator.userAgent || '');
+      if (!isLineWebView) {
+        const a = document.createElement('a');
+        a.download = `樹林教會_祝福小卡_${activePoll.id}.png`;
+        a.href = dataUrl;
+        a.click();
+      }
     }
 
     function openLineSharePlugin(shareUrl, shareText) {

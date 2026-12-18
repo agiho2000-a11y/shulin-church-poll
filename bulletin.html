@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>基督教宣道會 樹林教會｜本週電子週報與聚會資訊</title>
+  <meta property="og:title" content="基督教宣道會 樹林教會｜本週電子週報" />
+  <meta property="og:description" content="本週主日程序、家事報告、週間聚會時間表與每日讀經進度一頁看懂！" />
+  <meta property="og:image" content="https://agiho2000-a11y.github.io/shulin-church-poll/og-cover.png" />
+  <style>
+    :root {
+      --bg: #faf6f1;
+      --card: #ffffff;
+      --ink: #241e1f;
+      --muted: #6e5e60;
+      --line: #e8ddd6;
+      --crimson: #8e2430;
+      --crimson-dark: #60141e;
+      --gold: #d4a55d;
+      --soft: #fdf4f5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 520px; margin: 0 auto; padding: 16px 14px 48px; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 12px; font-size: 13px; color: var(--muted); gap: 8px;
+    }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--crimson); }
+    .brand-dot {
+      width: 30px; height: 30px; border-radius: 50%; overflow: hidden;
+      border: 1.5px solid var(--gold); flex-shrink: 0; background: var(--crimson);
+    }
+    .brand-dot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .nav-pill {
+      text-decoration: none; font-size: 12px; font-weight: 700; color: var(--crimson);
+      background: #fff; border: 1px solid var(--line); padding: 6px 12px; border-radius: 999px;
+      white-space: nowrap;
+    }
+    .hero {
+      border-radius: 22px; padding: 24px 20px; color: #fff;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(212, 165, 93, 0.35), transparent 50%),
+        linear-gradient(155deg, #8e2430 0%, #60141e 100%);
+      box-shadow: 0 12px 28px rgba(96, 20, 30, 0.22);
+      border: 1px solid rgba(212, 165, 93, 0.45);
+    }
+    .eyebrow {
+      display: inline-block; padding: 3px 12px; border-radius: 999px;
+      font-size: 11px; font-weight: 700; background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(212, 165, 93, 0.55); color: #f8e8ea;
+    }
+    .hero h1 { margin: 10px 0 4px; font-size: 22px; line-height: 1.35; }
+    .hero p { margin: 0; font-size: 13px; color: #f8e8ea; }
+    .card {
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: 18px; padding: 18px; margin-top: 14px;
+      box-shadow: 0 4px 14px rgba(36, 30, 31, 0.04);
+    }
+    .card-title {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 15px; font-weight: 700; color: var(--crimson);
+      margin: 0 0 10px; padding-bottom: 8px; border-bottom: 1px solid var(--line);
+    }
+    .list-item {
+      padding: 8px 0; border-bottom: 1px dashed #eee4dc; font-size: 14px;
+    }
+    .list-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .kv-row {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
+      padding: 7px 0; border-bottom: 1px dashed #eee4dc; font-size: 13.5px;
+    }
+    .kv-row:last-child { border-bottom: none; }
+    .kv-k { font-weight: 700; color: var(--crimson); flex-shrink: 0; min-width: 82px; }
+    .kv-v { color: var(--ink); text-align: right; }
+    .reading-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 7px 10px; border-radius: 10px; background: #fbf8f4; margin-bottom: 6px; font-size: 13px;
+    }
+    .reading-date { font-weight: 700; color: var(--crimson); min-width: 50px; }
+    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      border: none; border-radius: 12px; padding: 12px 14px; font-size: 13px; font-weight: 700;
+      cursor: pointer; text-decoration: none; text-align: center;
+    }
+    .btn-line { background: #06c755; color: #fff; }
+    .btn-back { background: #fff; color: var(--crimson); border: 1.5px solid var(--crimson); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <span class="brand-dot"><img src="./logo.png" alt="宣道會徽" /></span>
+        <span id="church-name">基督教宣道會 樹林教會</span>
+      </div>
+      <a class="nav-pill" href="./">🗳️ 互動投票與抽卡</a>
+    </div>
+
+    <div class="hero">
+      <span class="eyebrow" id="b-date">主日電子週報</span>
+      <h1 id="b-title">載入本週週報中...</h1>
+      <p id="b-subtitle">主日崇拜 上午 10:00–11:30｜樹林區長壽街21巷15號</p>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">📣 本週家事報告</h2>
+      <div id="b-notices"></div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">🙏 本週主日敬拜程序</h2>
+      <div id="b-order"></div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">📅 歡迎參加週間與主日聚會</h2>
+      <div id="b-meetings"></div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">📖 每日與主親近（讀經進度）</h2>
+      <div id="b-readings"></div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">🕊️ 教會公開守望禱告方向</h2>
+      <div id="b-prayers"></div>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-line" onclick="shareBulletin()">💚 轉傳週報給群組</button>
+      <a class="btn btn-back" href="./">← 抽今日祝福小卡</a>
+    </div>
+  </div>
+
+  <script>
+    let bulletinData = null;
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+    async function init() {
+      const res = await fetch('./polls.json?t=' + Date.now());
+      const data = await res.json();
+      const church = data.church || {};
+      document.getElementById('church-name').textContent = church.name || '基督教宣道會 樹林教會';
+      const b = data.bulletin || {};
+      bulletinData = b;
+      document.getElementById('b-date').textContent = b.week_date ? `${b.week_date} 電子週報` : '本週電子週報';
+      document.getElementById('b-title').textContent = b.title || '主日崇拜與教會消息';
+      document.getElementById('b-subtitle').textContent = b.subtitle || `主日崇拜 ${church.sunday_time || '上午 10:00–11:30'}｜${church.address || ''}`;
+
+      const renderList = (id, arr, emptyMsg) => {
+        const el = document.getElementById(id);
+        el.innerHTML = (arr && arr.length)
+          ? arr.map(t => `<div class="list-item">${esc(t)}</div>`).join('')
+          : `<div class="list-item" style="color:var(--muted);">${esc(emptyMsg)}</div>`;
+      };
+      const renderKv = (id, arr, emptyMsg) => {
+        const el = document.getElementById(id);
+        el.innerHTML = (arr && arr.length)
+          ? arr.map(item => `<div class="kv-row"><span class="kv-k">${esc(item.label)}</span><span class="kv-v">${esc(item.detail)}</span></div>`).join('')
+          : `<div class="list-item" style="color:var(--muted);">${esc(emptyMsg)}</div>`;
+      };
+
+      renderList('b-notices', b.notices, '本週尚無新增家事報告。');
+      renderKv('b-order', b.worship_order, '以當週現場主領為準。');
+      renderKv('b-meetings', b.meetings, '歡迎參加每週日 10:00 主日崇拜與週三 20:00 線上禱告會。');
+      renderList('b-prayers', b.public_prayers, '為教會同工、主日學與下週主日同心守望。');
+
+      const rEl = document.getElementById('b-readings');
+      const rList = b.daily_readings || [];
+      rEl.innerHTML = rList.length
+        ? rList.map(r => `<div class="reading-row"><span class="reading-date">${esc(r.date)}</span><span>${esc(r.passages)}</span></div>`).join('')
+        : '<div class="list-item" style="color:var(--muted);">讀經進度請依週報單張為準。</div>';
+    }
+    function shareBulletin() {
+      const title = (bulletinData && bulletinData.title) ? `【${bulletinData.week_date || '本週'}】${bulletinData.title}` : '本週宣道會樹林堂電子週報';
+      const url = location.href;
+      const share = `https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(url)}&text=${encodeURIComponent(title + '（含聚會時間、家事報告與每日讀經進度）')}`;
+      window.open(share, '_blank', 'noopener');
+    }
+    init();
+  </script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18 18:33",
+  "updated_at": "2026-12-18 21:43",
   "church": {
     "name": "基督教宣道會 樹林教會",
     "sunday_time": "上午 10:00–11:30",
@@ -177,7 +177,7 @@
       },
       "fb_votes_a": 0,
       "fb_votes_b": 0,
-      "web_votes_a": 0,
+      "web_votes_a": 1,
       "web_votes_b": 0,
       "tally_posted": "待發佈"
     },

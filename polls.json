@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18 21:43",
+  "updated_at": "2026-12-19 10:03",
   "church": {
     "name": "基督教宣道會 樹林教會",
     "sunday_time": "上午 10:00–11:30",
@@ -51,8 +51,8 @@
         "post_id": "2026-12-13-SERMON-REEL3",
         "title": "今天，你是為誰而活？ 一句話找回內心的平靜",
         "publish_at": "2026-12-19 10:00",
-        "status": "已核准",
-        "fb_url": ""
+        "status": "已發佈",
+        "fb_url": "https://www.facebook.com/1479321291053232"
       }
     ]
   },
@@ -177,7 +177,7 @@
       },
       "fb_votes_a": 0,
       "fb_votes_b": 0,
-      "web_votes_a": 1,
+      "web_votes_a": 2,
       "web_votes_b": 0,
       "tally_posted": "待發佈"
     },
